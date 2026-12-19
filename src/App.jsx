@@ -35,8 +35,8 @@ function Hero() {
         </div>
         <p className="mono small muted">Open to client projects and full-time roles · Replies within 24h</p>
         <div className="stat">
-          <span className="stat-n">{projects.length}+</span>
-          <span>projects shipped on GitHub, from HTML pages in 2023 to AI products in 2026. Now building at {CONFIG.brand}.</span>
+          <span className="stat-n">35</span>
+          <span>public repos on GitHub, from HTML pages in 2023 to AI products in 2026. Now building at {CONFIG.brand}.</span>
         </div>
       </div>
       <aside className="board" aria-label="Ship board: status of my products">
