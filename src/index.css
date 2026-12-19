@@ -124,3 +124,5 @@ input:focus,textarea:focus{outline:2px solid var(--signal);border-color:var(--si
 
 @media(max-width:900px){.hero,.skills,.contact{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:4px}.nav-link{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+.live.priv{color:var(--signal)}

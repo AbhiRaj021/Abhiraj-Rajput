@@ -26,7 +26,7 @@ function Hero() {
       <div className="hero-l">
         <h1>I turn ideas into <span className="hl">apps people</span> actually use.</h1>
         <p className="lede">
-          Web apps, AI tools and dashboards, from the first call to a live URL.{' '}
+          Full-stack web apps, AI tools and dashboards, from the first call to a live URL.{' '}
           <b>I take the whole thing off your plate</b>: design, build, launch, and the fixes after.
         </p>
         <div className="cta">
@@ -35,24 +35,24 @@ function Hero() {
         </div>
         <p className="mono small muted">Open to client projects and full-time roles · Replies within 24h</p>
         <div className="stat">
-          <span className="stat-n">35</span>
-          <span>public repos on GitHub, from HTML pages in 2023 to AI products in 2026. Now building at {CONFIG.brand}.</span>
+          <span className="stat-n">3+</span>
+          <span>years building healthcare, EdTech, SaaS and real estate products. Now full-stack at {CONFIG.brand}, open to new roles.</span>
         </div>
       </div>
       <aside className="board" aria-label="Ship board: status of my products">
         <div className="board-h mono"><span><i className="dot" /> SHIP BOARD</span><span>UPDATED {CONFIG.updated}</span></div>
         {live.map((p) => (
-          <a key={p.id} className="board-row" href={p.live} target="_blank" rel="noreferrer">
+          <a key={p.id} className="board-row" href={p.live || p.code || '#work'} target={p.live || p.code ? '_blank' : undefined} rel="noreferrer">
             <div>
               <h3>{p.name}</h3>
               <p className="board-tag">{p.tag}</p>
               <p className="board-desc">{p.desc}</p>
               <div className="chips">{p.stack.map((s) => <span key={s} className="chip chip-dark">{s}</span>)}</div>
             </div>
-            <span className="live mono">LIVE · WEB</span>
+            <span className={`live mono ${p.live ? '' : 'priv'}`}>{p.live ? 'LIVE · WEB' : p.code ? 'OPEN SOURCE' : 'IN PRODUCTION'}</span>
           </a>
         ))}
-        <div className="board-f mono"><span>TAP A PROJECT TO OPEN IT</span><a href="#work">SEE ALL {projects.length}+ PROJECTS <Arrow /></a></div>
+        <div className="board-f mono"><span>TAP A PROJECT TO OPEN IT</span><a href="#work">SEE ALL PROJECTS <Arrow /></a></div>
       </aside>
     </header>
   )
@@ -62,7 +62,7 @@ function Strip() {
   return (
     <div className="strip">
       <span className="mono muted">Built with and for</span>
-      <div className="strip-items"><b>{CONFIG.brand}</b><b>Hiring-assignment teams</b><b>Open-source</b><b>Direct founders</b></div>
+      <div className="strip-items"><b>Evolvex</b><b>Qcentrio</b><b>CareerJetty</b><b>InterviewCafe</b></div>
     </div>
   )
 }
@@ -71,8 +71,8 @@ function Featured() {
   const feat = projects.filter((p) => p.featured)
   return (
     <section className="sec" id="mine">
-      <h2>My best work. Go try it.</h2>
-      <p className="sub">Designed, built and deployed by me. Real URLs, real code.</p>
+      <h2>Featured work.</h2>
+      <p className="sub">Products I built or owned modules in. Real users, real code.</p>
       <div className="feat-grid">
         {feat.map((p, i) => (
           <article key={p.id} className={`feat ${i === 0 ? 'feat-dark' : ''}`}>
@@ -82,8 +82,9 @@ function Featured() {
             <p>{p.desc}</p>
             <div className="chips">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
             <div className="cta">
-              <a className="btn btn-signal btn-sm" href={p.live} target="_blank" rel="noreferrer">Open live <Arrow /></a>
-              <a className="btn btn-ghost btn-sm" href={p.code} target="_blank" rel="noreferrer">Code</a>
+              {p.live && <a className="btn btn-signal btn-sm" href={p.live} target="_blank" rel="noreferrer">Open live <Arrow /></a>}
+              {p.code && <a className="btn btn-ghost btn-sm" href={p.code} target="_blank" rel="noreferrer">Code</a>}
+              {p.note && <span className="mono small muted">{p.note}</span>}
             </div>
           </article>
         ))}
@@ -119,7 +120,7 @@ function Work() {
             <div className="chips">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
             <div className="card-links">
               {p.live && <a href={p.live} target="_blank" rel="noreferrer">Try it <Arrow /></a>}
-              <a href={p.code} target="_blank" rel="noreferrer">Code</a>
+              {p.code && <a href={p.code} target="_blank" rel="noreferrer">Code</a>}
             </div>
           </article>
         ))}
@@ -196,7 +197,7 @@ function Journey() {
   return (
     <section className="sec" id="journey">
       <h2>Three years of shipping.</h2>
-      <p className="sub">From HTML pages to AI products, all of it public on GitHub.</p>
+      <p className="sub">Four teams, from frontend intern-level tasks to owning modules end to end.</p>
       <ol className="tl">
         {timeline.map(([y, t, d]) => (
           <li key={y}><span className="tl-y mono">{y}</span><div><h3>{t}</h3><p>{d}</p></div></li>
